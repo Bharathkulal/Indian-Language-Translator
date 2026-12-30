@@ -3,831 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Indian Language Translator</title>
-  <style>
-    :root {
-      --bg: #0B0D12;
-      --bg-elevated: rgba(21, 25, 35, 0.80);
-      --surface-soft: rgba(255, 255, 255, 0.035);
-      --surface-hover: rgba(255, 255, 255, 0.08);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text: #FFFFFF;
-      --text-secondary: #9CA3AF;
-      --text-muted: #7C8596;
-      --accent-primary: #FF9933;
-      --accent-secondary: #4F7CFF;
-      --success: #63E6BE;
-      --error: #FF7B7B;
-      --error-bg: rgba(255, 107, 107, 0.11);
-      --error-border: rgba(255, 107, 107, 0.32);
-      --warn: #FFB86B;
-      --shadow: 0 28px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
-      --glow-a: rgba(255, 153, 51, 0.17);
-      --glow-b: rgba(79, 124, 255, 0.18);
-      --focus-ring: rgba(255, 153, 51, 0.45);
-      --select-bg: #181D29;
-      --btn-ink: #0B0D12;
-      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
-        "Nirmala UI", "Noto Sans Kannada", "Noto Sans Devanagari",
-        "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Malayalam",
-        "Noto Naskh Arabic", Arial, sans-serif;
-      --radius-lg: 24px;
-      --radius-md: 16px;
-      --radius-sm: 12px;
-      --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    [data-theme="light"] {
-      --bg: #F3F5FA;
-      --bg-elevated: rgba(255, 255, 255, 0.88);
-      --surface-soft: rgba(15, 23, 42, 0.03);
-      --surface-hover: rgba(15, 23, 42, 0.07);
-      --border: rgba(15, 23, 42, 0.10);
-      --border-strong: rgba(15, 23, 42, 0.18);
-      --text: #111827;
-      --text-secondary: #4B5563;
-      --text-muted: #6B7280;
-      --accent-primary: #E07A16;
-      --accent-secondary: #3461E6;
-      --success: #0F8B69;
-      --error: #B91C1C;
-      --error-bg: rgba(220, 38, 38, 0.08);
-      --error-border: rgba(220, 38, 38, 0.25);
-      --warn: #B45309;
-      --shadow: 0 24px 60px rgba(15, 23, 42, 0.10), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
-      --glow-a: rgba(255, 153, 51, 0.18);
-      --glow-b: rgba(79, 124, 255, 0.15);
-      --focus-ring: rgba(52, 97, 230, 0.32);
-      --select-bg: #FFFFFF;
-      --btn-ink: #0B0D12;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: var(--font-sans);
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      overflow-x: hidden;
-      transition: background-color 320ms ease, color 320ms ease;
-      position: relative;
-    }
-
-    /* Subtle saffron and blue ambient gradient lighting */
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .ambient-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(110px);
-      opacity: 0.9;
-      transition: background 320ms ease;
-    }
-
-    .ambient-orb.saffron {
-      width: min(56vw, 640px);
-      height: min(56vw, 640px);
-      top: -180px;
-      left: -140px;
-      background: radial-gradient(circle, var(--glow-a) 0%, transparent 70%);
-    }
-
-    .ambient-orb.blue {
-      width: min(56vw, 680px);
-      height: min(56vw, 680px);
-      bottom: -220px;
-      right: -160px;
-      background: radial-gradient(circle, var(--glow-b) 0%, transparent 70%);
-    }
-
-    .page {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 18px 16px 40px;
-      animation: pageFadeIn 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    /* Header */
-    .site-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.95rem;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, #FF9933 0%, #4F7CFF 100%);
-      color: #0B0D12;
-      box-shadow: 0 8px 24px rgba(79, 124, 255, 0.25);
-      flex-shrink: 0;
-    }
-
-    .theme-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 0 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.875rem;
-      font-weight: 500;
-      cursor: pointer;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      transition: background var(--transition), border-color var(--transition),
-        transform var(--transition), color var(--transition);
-    }
-
-    .theme-toggle:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
-    }
-
-    .theme-toggle:active {
-      transform: translateY(0);
-    }
-
-    /* Hero */
-    .hero {
-      text-align: center;
-      margin: 0 auto 28px;
-      max-width: 680px;
-    }
-
-    .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text-secondary);
-      font-size: 0.8rem;
-      font-weight: 500;
-      margin-bottom: 14px;
-    }
-
-    .hero-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #FF9933, #4F7CFF);
-      display: inline-block;
-    }
-
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(2rem, 5vw, 3.1rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.12;
-      color: var(--text);
-    }
-
-    .subtitle {
-      margin: 0;
-      font-size: clamp(1rem, 2.2vw, 1.15rem);
-      color: var(--text-secondary);
-      font-weight: 400;
-    }
-
-    /* Glass Translation Card */
-    .translator-card {
-      position: relative;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      overflow: hidden;
-      animation: cardSlideUp 620ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
-      transition: background 320ms ease, border-color 320ms ease, box-shadow 320ms ease;
-    }
-
-    .card-accent-line {
-      height: 3px;
-      width: 100%;
-      background: linear-gradient(90deg, #FF9933 0%, #4F7CFF 55%, #63E6BE 100%);
-      opacity: 0.9;
-    }
-
-    /* Language Selector Bar */
-    .lang-bar {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-      align-items: end;
-      gap: 10px;
-      padding: 18px 16px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .lang-field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-width: 0;
-    }
-
-    .field-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-secondary);
-    }
-
-    .select-wrap {
-      position: relative;
-    }
-
-    .lang-select {
-      width: 100%;
-      min-height: 46px;
-      padding: 10px 38px 10px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background-color: var(--select-bg);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.98rem;
-      font-weight: 500;
-      cursor: pointer;
-      appearance: none;
-      -webkit-appearance: none;
-      text-overflow: ellipsis;
-      transition: border-color var(--transition), box-shadow var(--transition),
-        background-color var(--transition), transform var(--transition);
-    }
-
-    .lang-select:hover {
-      border-color: var(--border-strong);
-    }
-
-    .lang-select:focus-visible {
-      outline: none;
-      border-color: var(--accent-primary);
-      box-shadow: 0 0 0 3px var(--focus-ring);
-    }
-
-    .select-chevron {
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      pointer-events: none;
-      color: var(--text-secondary);
-    }
-
-    .swap-btn {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background var(--transition), border-color var(--transition),
-        box-shadow var(--transition), color var(--transition);
-    }
-
-    .swap-btn svg {
-      transform: rotate(var(--swap-angle, 0deg));
-      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .swap-btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--accent-primary);
-      color: var(--accent-primary);
-      box-shadow: 0 0 20px rgba(255, 153, 51, 0.22);
-    }
-
-    .swap-btn:active svg {
-      scale: 0.92;
-    }
-
-    .lang-note {
-      margin: 0;
-      padding: 10px 16px;
-      font-size: 0.85rem;
-      color: var(--warn);
-      background: rgba(255, 153, 51, 0.08);
-      border-bottom: 1px solid var(--border);
-    }
-
-    /* Two-panel Translation Grid (mobile-first stacked) */
-    .panels {
-      display: grid;
-      grid-template-columns: 1fr;
-    }
-
-    .panel {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      padding: 18px 16px 14px;
-      transition: background var(--transition);
-    }
-
-    .panel-input {
-      border-bottom: 1px solid var(--border);
-    }
-
-    .panel-output {
-      position: relative;
-      background: var(--surface-soft);
-    }
-
-    .panel-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .panel-heading {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .dir-badge {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(79, 124, 255, 0.16);
-      color: var(--accent-secondary);
-    }
-
-    .dir-badge[hidden] {
-      display: none;
-    }
-
-    .source-input {
-      width: 100%;
-      min-height: 190px;
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 1.15rem;
-      line-height: 1.7;
-      resize: vertical;
-      transition: border-color var(--transition), box-shadow var(--transition),
-        background-color var(--transition);
-    }
-
-    .source-input::placeholder {
-      color: var(--text-muted);
-    }
-
-    .source-input:focus {
-      outline: none;
-      border-color: var(--accent-primary);
-      box-shadow: 0 0 0 3px var(--focus-ring), 0 0 28px rgba(255, 153, 51, 0.14);
-      background: var(--surface-soft);
-    }
-
-    .output-box {
-      position: relative;
-      flex: 1;
-      min-height: 190px;
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid transparent;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .output-text {
-      margin: 0;
-      font-size: 1.24rem;
-      line-height: 1.78;
-      color: var(--text);
-      white-space: pre-wrap;
-      word-break: break-word;
-      overflow-wrap: anywhere;
-    }
-
-    .output-text.placeholder {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      font-weight: 400;
-    }
-
-    .output-text.reveal {
-      animation: revealResult 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .switch-pulse {
-      animation: panelPulse 300ms ease;
-    }
-
-    /* Loading overlay */
-    .loading-state {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      border-radius: var(--radius-md);
-      background: var(--bg-elevated);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      font-weight: 500;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 200ms ease;
-    }
-
-    .loading-state.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .spinner {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 2.5px solid var(--border-strong);
-      border-top-color: var(--accent-primary);
-      border-right-color: var(--accent-secondary);
-      animation: spin 750ms linear infinite;
-    }
-
-    .spinner-sm {
-      width: 17px;
-      height: 17px;
-      border-radius: 50%;
-      border: 2.2px solid rgba(11, 13, 18, 0.25);
-      border-top-color: #0B0D12;
-      animation: spin 700ms linear infinite;
-    }
-
-    /* Panel Footer Controls */
-    .panel-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 12px;
-      min-height: 44px;
-    }
-
-    .char-counter {
-      font-size: 0.85rem;
-      font-variant-numeric: tabular-nums;
-      color: var(--text-secondary);
-      transition: color var(--transition);
-    }
-
-    .char-counter.near-limit {
-      color: var(--warn);
-      font-weight: 600;
-    }
-
-    .char-counter.at-limit {
-      color: var(--error);
-      font-weight: 600;
-    }
-
-    .shortcut-hint {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      display: none;
-    }
-
-    .ghost-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      min-height: 44px;
-      padding: 0 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background var(--transition), border-color var(--transition),
-        color var(--transition), transform var(--transition);
-    }
-
-    .ghost-btn:hover:not(:disabled) {
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
-    }
-
-    .ghost-btn:active:not(:disabled) {
-      transform: translateY(0);
-    }
-
-    .ghost-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .ghost-btn.copied {
-      color: var(--success);
-      border-color: var(--success);
-      background: rgba(99, 230, 190, 0.12);
-    }
-
-    /* Error Banner */
-    .error-banner {
-      display: none;
-      align-items: flex-start;
-      gap: 10px;
-      margin: 0 16px 16px;
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--error-border);
-      background: var(--error-bg);
-      color: var(--error);
-      font-size: 0.92rem;
-      line-height: 1.45;
-    }
-
-    .error-banner.visible {
-      display: flex;
-      animation: errorSlideIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .error-banner svg {
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    /* Action Bar */
-    .action-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 16px;
-      border-top: 1px solid var(--border);
-    }
-
-    .translate-btn {
-      width: 100%;
-      min-height: 50px;
-      padding: 0 28px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #FF9933 0%, #6D93FF 100%);
-      color: var(--btn-ink);
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      cursor: pointer;
-      box-shadow: 0 10px 30px rgba(79, 124, 255, 0.28),
-        0 4px 14px rgba(255, 153, 51, 0.20);
-      transition: transform var(--transition), box-shadow var(--transition),
-        filter var(--transition), opacity var(--transition);
-    }
-
-    .translate-btn:hover:not(:disabled) {
-      transform: translateY(-2px);
-      filter: brightness(1.06);
-      box-shadow: 0 14px 36px rgba(79, 124, 255, 0.36),
-        0 6px 18px rgba(255, 153, 51, 0.26);
-    }
-
-    .translate-btn:active:not(:disabled) {
-      transform: translateY(0) scale(0.985);
-    }
-
-    .translate-btn:disabled {
-      opacity: 0.72;
-      cursor: not-allowed;
-    }
-
-    /* Accessible Focus Indicators */
-    button:focus-visible,
-    select:focus-visible,
-    textarea:focus-visible,
-    a:focus-visible {
-      outline: 2px solid var(--accent-secondary);
-      outline-offset: 2px;
-    }
-
-    /* Footer */
-    .site-footer {
-      text-align: center;
-      margin-top: 22px;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    /* Ensure hidden always hides HTML and SVG elements */
-    [hidden] {
-      display: none !important;
-    }
-
-    /* Utility */
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    /* Animations */
-    @keyframes pageFadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    @keyframes cardSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes revealResult {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes errorSlideIn {
-      from {
-        opacity: 0;
-        transform: translateY(-6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes panelPulse {
-      0% { opacity: 0.45; transform: translateY(3px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* Tablet & Desktop */
-    @media (min-width: 768px) {
-      .page {
-        padding: 28px 24px 52px;
-      }
-
-      .site-header {
-        margin-bottom: 38px;
-      }
-
-      .hero {
-        margin-bottom: 36px;
-      }
-
-      .lang-bar {
-        padding: 20px 24px;
-        gap: 16px;
-      }
-
-      .panels {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .panel {
-        padding: 22px 24px 18px;
-      }
-
-      .panel-input {
-        border-bottom: none;
-        border-right: 1px solid var(--border);
-      }
-
-      .source-input,
-      .output-box {
-        min-height: 230px;
-      }
-
-      .error-banner {
-        margin: 0 24px 16px;
-      }
-
-      .action-bar {
-        padding: 18px 24px;
-      }
-
-      .shortcut-hint {
-        display: inline;
-      }
-
-      .translate-btn {
-        width: auto;
-        min-width: 196px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
-  </style>
+  <title>Bhasha AI — Indian Language Translator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <div class="ambient-bg" aria-hidden="true">
-    <div class="ambient-orb saffron"></div>
-    <div class="ambient-orb blue"></div>
+    <div class="ambient-glow glow-saffron"></div>
+    <div class="ambient-glow glow-blue"></div>
   </div>
 
   <div class="page">
+    <!-- Minimal Header -->
     <header class="site-header">
-      <a href="/" class="brand" aria-label="Indian Language Translator Home">
-        <span class="brand-icon" aria-hidden="true">
+      <a href="/" class="brand" aria-label="Bhasha AI Home">
+        <span class="brand-mark" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 8l6 6" />
             <path d="M4 14l6-6 2-3" />
@@ -837,514 +26,256 @@
             <path d="M14 18h6" />
           </svg>
         </span>
-        <span>Indian Language Translator</span>
+        <span class="brand-name">BHASHA AI</span>
       </a>
 
-      <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to light theme" aria-pressed="false">
-        <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-        </svg>
-        <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
-          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-        </svg>
-        <span id="themeLabel">Light</span>
-      </button>
+      <div class="header-actions">
+        <span class="header-tag" id="headerEngineTag">
+          <span class="status-dot" id="configDot" aria-hidden="true"></span>
+          <span>{% if gemini_configured %}Gemini AI Ready{% else %}AI Translation{% endif %}</span>
+        </span>
+
+        <button
+          type="button"
+          id="themeToggle"
+          class="theme-toggle"
+          aria-label="Switch to light theme"
+          aria-pressed="false"
+        >
+          <svg id="iconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="iconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <span id="themeLabel">Light</span>
+        </button>
+      </div>
     </header>
 
     <main>
+      <!-- Hero Section -->
       <section class="hero">
-        <div class="hero-pill">
-          <span class="hero-dot" aria-hidden="true"></span>
-          <span>Fast &bull; Simple &bull; No API Key Required</span>
-        </div>
-        <h1>Indian Language Translator</h1>
-        <p class="subtitle">Breaking language barriers.</p>
+        <h1>Break Language Barriers.</h1>
+        <p class="hero-tagline">Every language. One connection.</p>
+        <p class="hero-subtitle">
+          Translate English, Kannada and Indian languages instantly with the power of AI.
+        </p>
       </section>
 
-      <section class="translator-card" aria-label="Language Translator">
-        <div class="card-accent-line" aria-hidden="true"></div>
+      <!-- Configuration Banner (shown when Gemini API key is missing) -->
+      {% if not gemini_configured %}
+      <div class="config-banner" role="status" aria-live="polite">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" x2="12" y1="8" y2="12" />
+          <line x1="12" x2="12.01" y1="16" y2="16" />
+        </svg>
+        <p>
+          <strong>Gemini API key not configured.</strong>
+          Add <code>GEMINI_API_KEY</code> to your <code>.env</code> file and restart the server to enable Gemini AI.
+          {% if fallback_enabled %}
+            Fallback translation via Google Translator (<code>deep-translator</code>) is currently enabled.
+          {% else %}
+            Fallback translation is currently disabled.
+          {% endif %}
+        </p>
+      </div>
+      {% endif %}
 
-        <!-- Language Selector Bar -->
-        <div class="lang-bar">
-          <div class="lang-field">
-            <label for="sourceLang" class="field-label">From</label>
-            <div class="select-wrap">
-              <select id="sourceLang" class="lang-select" aria-label="Source language">
-                {% for lang in languages %}
-                  <option
-                    value="{{ lang.code }}"
-                    data-dir="{{ lang.dir }}"
-                    {% if lang.code == default_source %}selected{% endif %}
-                    {% if not lang.supported %}disabled{% endif %}
-                  >
-                    {{ lang.name }}{% if lang.native != lang.name %} ({{ lang.native }}){% endif %}{% if not lang.supported %} — Unsupported{% endif %}
-                  </option>
-                {% endfor %}
-              </select>
-              <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            id="swapBtn"
-            class="swap-btn"
-            aria-label="Swap source and target languages"
-            title="Swap languages"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m17 2 4 4-4 4" />
-              <path d="M3 6h18" />
-              <path d="m7 22-4-4 4-4" />
-              <path d="M21 18H3" />
-            </svg>
-          </button>
-
-          <div class="lang-field">
-            <label for="targetLang" class="field-label">To</label>
-            <div class="select-wrap">
-              <select id="targetLang" class="lang-select" aria-label="Target language">
-                {% for lang in languages %}
-                  <option
-                    value="{{ lang.code }}"
-                    data-dir="{{ lang.dir }}"
-                    {% if lang.code == default_target %}selected{% endif %}
-                    {% if not lang.supported %}disabled{% endif %}
-                  >
-                    {{ lang.name }}{% if lang.native != lang.name %} ({{ lang.native }}){% endif %}{% if not lang.supported %} — Unsupported{% endif %}
-                  </option>
-                {% endfor %}
-              </select>
-              <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </div>
-          </div>
-        </div>
-
-        {% if unsupported_notes %}
-          <p class="lang-note" role="note">
-            {% for note in unsupported_notes %}
-              {{ note }}{% if not loop.last %} {% endif %}
-            {% endfor %}
-          </p>
-        {% endif %}
-
-        <!-- Input and Output Panels -->
-        <div class="panels">
-          <div class="panel panel-input" id="inputPanel">
-            <div class="panel-top">
-              <label for="sourceText" class="panel-heading">
-                <span>Source text</span>
-                <span id="sourceDirBadge" class="dir-badge" hidden>RTL</span>
-              </label>
+      <!-- Translator Workspace -->
+      <section
+        class="translator-workspace"
+        aria-label="Indian Language Translator"
+        data-max-chars="{{ max_chars }}"
+      >
+        <div class="cards-grid">
+          <!-- Source Language Card -->
+          <div class="lang-card" id="sourceCard">
+            <div class="card-header">
+              <div class="select-wrap">
+                <label for="sourceLang" class="sr-only">Source language</label>
+                <select id="sourceLang" class="lang-select" aria-label="Source language">
+                  {% for lang in languages %}
+                    <option
+                      value="{{ lang.code }}"
+                      data-dir="{{ lang.dir }}"
+                      {% if lang.code == default_source %}selected{% endif %}
+                    >
+                      {{ lang.name }}{% if lang.native != lang.name %} ({{ lang.native }}){% endif %}
+                    </option>
+                  {% endfor %}
+                </select>
+                <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </div>
+              <span id="sourceDirBadge" class="dir-badge" hidden>RTL</span>
             </div>
 
-            <textarea
-              id="sourceText"
-              class="source-input"
-              maxlength="{{ max_chars }}"
-              placeholder="Type or paste text to translate..."
-              aria-describedby="charCounter"
-              dir="ltr"
-              spellcheck="true"
-            ></textarea>
+            <div class="card-body">
+              <label for="sourceText" class="sr-only">Text to translate</label>
+              <textarea
+                id="sourceText"
+                class="source-textarea"
+                maxlength="{{ max_chars }}"
+                placeholder="Enter your text"
+                aria-describedby="charCounter"
+                dir="ltr"
+                spellcheck="true"
+              ></textarea>
+            </div>
 
-            <div class="panel-footer">
-              <span id="charCounter" class="char-counter" aria-live="polite">0 / {{ max_chars }}</span>
-              <button type="button" id="clearBtn" class="ghost-btn" aria-label="Clear input and translation">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <div class="card-footer">
+              <button type="button" id="clearBtn" class="ghost-btn" aria-label="Clear source text and translation">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M18 6 6 18" />
                   <path d="m6 6 12 12" />
                 </svg>
                 <span>Clear</span>
               </button>
+              <span id="charCounter" class="char-counter" aria-live="polite">0/{{ max_chars }}</span>
             </div>
           </div>
 
-          <div class="panel panel-output" id="outputPanel">
-            <div class="panel-top">
-              <span class="panel-heading" id="outputLabel">
-                <span>Translation</span>
-                <span id="targetDirBadge" class="dir-badge" hidden>RTL</span>
-              </span>
+          <!-- Swap Button -->
+          <div class="swap-wrap">
+            <button
+              type="button"
+              id="swapBtn"
+              class="swap-btn"
+              aria-label="Swap source and target languages"
+              title="Swap languages"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m17 2 4 4-4 4" />
+                <path d="M3 6h18" />
+                <path d="m7 22-4-4 4-4" />
+                <path d="M21 18H3" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Target Language Card -->
+          <div class="lang-card target-card" id="targetCard">
+            <div class="card-header">
+              <div class="select-wrap">
+                <label for="targetLang" class="sr-only">Target language</label>
+                <select id="targetLang" class="lang-select" aria-label="Target language">
+                  {% for lang in languages %}
+                    <option
+                      value="{{ lang.code }}"
+                      data-dir="{{ lang.dir }}"
+                      {% if lang.code == default_target %}selected{% endif %}
+                    >
+                      {{ lang.name }}{% if lang.native != lang.name %} ({{ lang.native }}){% endif %}
+                    </option>
+                  {% endfor %}
+                </select>
+                <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </div>
+              <span id="targetDirBadge" class="dir-badge" hidden>RTL</span>
             </div>
 
-            <div class="output-box" aria-labelledby="outputLabel">
+            <div class="card-body output-body">
               <p
                 id="outputText"
-                class="output-text placeholder"
+                class="output-text is-empty"
                 dir="ltr"
                 aria-live="polite"
                 aria-atomic="true"
-              >Your translated text will appear here.</p>
+              >Translation appears here</p>
 
-              <div id="loadingState" class="loading-state" aria-hidden="true">
+              <div id="loadingOverlay" class="loading-overlay" hidden aria-hidden="true">
                 <span class="spinner"></span>
-                <span>Translating...</span>
+                <span class="loading-text">Translating<span class="dots"></span></span>
               </div>
             </div>
 
-            <div class="panel-footer">
-              <span id="copyStatus" class="sr-only" aria-live="polite"></span>
-              <span class="char-counter" aria-hidden="true">&nbsp;</span>
-              <button type="button" id="copyBtn" class="ghost-btn" disabled aria-label="Copy translation to clipboard">
-                <svg id="copyIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <div class="card-footer">
+              <span id="engineBadge" class="engine-badge" hidden aria-live="polite">
+                <span class="engine-dot" aria-hidden="true"></span>
+                <span id="engineBadgeText"></span>
+              </span>
+
+              <button type="button" id="copyBtn" class="ghost-btn copy-btn" disabled aria-label="Copy translated text">
+                <svg id="iconCopy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
                   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
                 </svg>
-                <svg id="checkIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                <svg id="iconCheck" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
                   <path d="M20 6 9 17l-5-5" />
                 </svg>
-                <span id="copyBtnLabel">Copy Translation</span>
+                <span id="copyBtnLabel">Copy</span>
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Friendly Error Message -->
-        <div id="errorBanner" class="error-banner" role="alert" aria-live="assertive">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <!-- Fallback / Warning Notice -->
+        <div id="noticeBanner" class="notice-banner" role="status" aria-live="polite" hidden>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 16v-4" />
+            <path d="M12 8h.01" />
+          </svg>
+          <span id="noticeText"></span>
+        </div>
+
+        <!-- Error Banner -->
+        <div id="errorBanner" class="error-banner" role="alert" aria-live="assertive" hidden>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="10" />
             <line x1="12" x2="12" y1="8" y2="12" />
             <line x1="12" x2="12.01" y1="16" y2="16" />
           </svg>
-          <span id="errorMessage"></span>
+          <span id="errorText"></span>
         </div>
 
-        <!-- Action Bar -->
-        <div class="action-bar">
-          <span class="shortcut-hint">Tip: Press Ctrl + Enter to translate</span>
+        <!-- Primary Action -->
+        <div class="action-area">
           <button type="button" id="translateBtn" class="translate-btn">
-            <span id="btnSpinner" class="spinner-sm" hidden aria-hidden="true"></span>
-            <span id="translateBtnLabel">Translate</span>
+            <span id="btnSpark" class="btn-spark" aria-hidden="true">&#10022;</span>
+            <span id="btnSpinner" class="spinner-btn" hidden aria-hidden="true"></span>
+            <span id="translateBtnLabel">Translate with AI</span>
           </button>
+          <span class="shortcut-hint">Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to translate</span>
+        </div>
+      </section>
+
+      <!-- Minimal Capability Labels (no fake stats) -->
+      <section class="feature-strip" aria-label="Highlights">
+        <div class="feature-item">
+          <span class="feature-dot saffron" aria-hidden="true"></span>
+          <span>Gemini AI</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-dot blue" aria-hidden="true"></span>
+          <span>14 Indian Languages</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-dot green" aria-hidden="true"></span>
+          <span>Instant Translation</span>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      Powered by Flask &amp; deep-translator &middot; Supports multiline translation
+      Bhasha AI &middot; Every language. One connection.
     </footer>
   </div>
 
-  <script>
-    (function () {
-      const MAX_CHARS = {{ max_chars | tojson }};
-      const PLACEHOLDER_TEXT = "Your translated text will appear here.";
+  <!-- Copy Success Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
+    <span id="toastText">Copied to clipboard</span>
+  </div>
 
-      const htmlEl = document.documentElement;
-      const themeToggle = document.getElementById("themeToggle");
-      const themeIconSun = document.getElementById("themeIconSun");
-      const themeIconMoon = document.getElementById("themeIconMoon");
-      const themeLabel = document.getElementById("themeLabel");
-
-      const sourceLang = document.getElementById("sourceLang");
-      const targetLang = document.getElementById("targetLang");
-      const swapBtn = document.getElementById("swapBtn");
-
-      const sourceText = document.getElementById("sourceText");
-      const outputText = document.getElementById("outputText");
-      const inputPanel = document.getElementById("inputPanel");
-      const outputPanel = document.getElementById("outputPanel");
-      const sourceDirBadge = document.getElementById("sourceDirBadge");
-      const targetDirBadge = document.getElementById("targetDirBadge");
-
-      const charCounter = document.getElementById("charCounter");
-      const clearBtn = document.getElementById("clearBtn");
-      const copyBtn = document.getElementById("copyBtn");
-      const copyIcon = document.getElementById("copyIcon");
-      const checkIcon = document.getElementById("checkIcon");
-      const copyBtnLabel = document.getElementById("copyBtnLabel");
-      const copyStatus = document.getElementById("copyStatus");
-
-      const translateBtn = document.getElementById("translateBtn");
-      const translateBtnLabel = document.getElementById("translateBtnLabel");
-      const btnSpinner = document.getElementById("btnSpinner");
-      const loadingState = document.getElementById("loadingState");
-
-      const errorBanner = document.getElementById("errorBanner");
-      const errorMessage = document.getElementById("errorMessage");
-
-      let currentTranslation = "";
-      let swapAngle = 0;
-      let copyTimer = null;
-      let isTranslating = false;
-
-      // --- Theme Management ---
-      function applyTheme(theme) {
-        const isLight = theme === "light";
-        htmlEl.setAttribute("data-theme", isLight ? "light" : "dark");
-        themeIconSun.hidden = isLight;
-        themeIconMoon.hidden = !isLight;
-        themeLabel.textContent = isLight ? "Dark" : "Light";
-        themeToggle.setAttribute("aria-pressed", String(isLight));
-        themeToggle.setAttribute(
-          "aria-label",
-          isLight ? "Switch to dark theme" : "Switch to light theme"
-        );
-      }
-
-      const savedTheme = localStorage.getItem("ilt-theme");
-      if (savedTheme === "light" || savedTheme === "dark") {
-        applyTheme(savedTheme);
-      } else {
-        applyTheme("dark");
-      }
-
-      themeToggle.addEventListener("click", () => {
-        const nextTheme = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        applyTheme(nextTheme);
-        localStorage.setItem("ilt-theme", nextTheme);
-      });
-
-      // --- Direction Handling (RTL for Urdu) ---
-      function getSelectedDir(selectEl) {
-        const option = selectEl.options[selectEl.selectedIndex];
-        return option && option.dataset.dir === "rtl" ? "rtl" : "ltr";
-      }
-
-      function updateDirections() {
-        const srcDir = getSelectedDir(sourceLang);
-        const tgtDir = getSelectedDir(targetLang);
-
-        sourceText.setAttribute("dir", srcDir);
-        sourceText.style.textAlign = srcDir === "rtl" ? "right" : "left";
-        sourceDirBadge.hidden = srcDir !== "rtl";
-
-        outputText.setAttribute("dir", tgtDir);
-        outputText.style.textAlign = tgtDir === "rtl" ? "right" : "left";
-        targetDirBadge.hidden = tgtDir !== "rtl";
-      }
-
-      // --- UI Helpers ---
-      function showError(message) {
-        errorMessage.textContent = message;
-        errorBanner.classList.remove("visible");
-        void errorBanner.offsetWidth; // Restart animation cleanly.
-        errorBanner.classList.add("visible");
-      }
-
-      function clearError() {
-        errorMessage.textContent = "";
-        errorBanner.classList.remove("visible");
-      }
-
-      function updateCharCounter() {
-        const count = sourceText.value.length;
-        charCounter.textContent = count + " / " + MAX_CHARS;
-        charCounter.classList.toggle("near-limit", count >= 900 && count < MAX_CHARS);
-        charCounter.classList.toggle("at-limit", count >= MAX_CHARS);
-      }
-
-      function setOutputText(text) {
-        currentTranslation = text;
-        if (text) {
-          outputText.textContent = text;
-          outputText.classList.remove("placeholder", "reveal");
-          void outputText.offsetWidth;
-          outputText.classList.add("reveal");
-          copyBtn.disabled = false;
-        } else {
-          outputText.textContent = PLACEHOLDER_TEXT;
-          outputText.classList.add("placeholder");
-          outputText.classList.remove("reveal");
-          copyBtn.disabled = true;
-        }
-      }
-
-      function setLoading(loading) {
-        isTranslating = loading;
-        translateBtn.disabled = loading;
-        swapBtn.disabled = loading;
-        btnSpinner.hidden = !loading;
-        translateBtnLabel.textContent = loading ? "Translating..." : "Translate";
-        loadingState.classList.toggle("active", loading);
-        loadingState.setAttribute("aria-hidden", String(!loading));
-      }
-
-      function pulsePanel(el) {
-        el.classList.remove("switch-pulse");
-        void el.offsetWidth;
-        el.classList.add("switch-pulse");
-      }
-
-      // --- Translate Action ---
-      async function handleTranslate() {
-        if (isTranslating) return;
-        clearError();
-
-        const text = sourceText.value;
-        const source = sourceLang.value;
-        const target = targetLang.value;
-
-        if (text.trim() === "") {
-          showError("Please enter some text to translate.");
-          sourceText.focus();
-          return;
-        }
-
-        if (text.length > MAX_CHARS) {
-          showError("Text is too long. Maximum allowed length is " + MAX_CHARS + " characters.");
-          return;
-        }
-
-        if (source === target) {
-          showError("Source and target languages cannot be the same.");
-          return;
-        }
-
-        setLoading(true);
-
-        try {
-          const response = await fetch("/translate", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ text, source, target }),
-          });
-
-          let data = null;
-          try {
-            data = await response.json();
-          } catch (_err) {
-            data = null;
-          }
-
-          if (!response.ok || !data || typeof data.translation !== "string") {
-            const msg =
-              (data && data.error) ||
-              "Could not complete the translation. Please try again.";
-            showError(msg);
-            return;
-          }
-
-          setOutputText(data.translation);
-        } catch (_err) {
-          showError(
-            "Cannot reach the server. Please check your internet connection and try again."
-          );
-        } finally {
-          setLoading(false);
-        }
-      }
-
-      // --- Event Listeners ---
-      sourceLang.addEventListener("change", () => {
-        updateDirections();
-        clearError();
-      });
-
-      targetLang.addEventListener("change", () => {
-        updateDirections();
-        clearError();
-      });
-
-      sourceText.addEventListener("input", () => {
-        updateCharCounter();
-        if (errorBanner.classList.contains("visible")) {
-          clearError();
-        }
-      });
-
-      sourceText.addEventListener("keydown", (event) => {
-        if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
-          event.preventDefault();
-          handleTranslate();
-        }
-      });
-
-      swapBtn.addEventListener("click", () => {
-        if (isTranslating) return;
-        clearError();
-
-        swapAngle += 180;
-        swapBtn.style.setProperty("--swap-angle", swapAngle + "deg");
-
-        const prevSource = sourceLang.value;
-        sourceLang.value = targetLang.value;
-        targetLang.value = prevSource;
-
-        // If we already have a translation, move it into the input box so
-        // the user can translate straight back.
-        if (currentTranslation) {
-          const prevInput = sourceText.value;
-          sourceText.value = currentTranslation;
-          setOutputText(prevInput);
-          updateCharCounter();
-        }
-
-        updateDirections();
-        pulsePanel(inputPanel);
-        pulsePanel(outputPanel);
-      });
-
-      clearBtn.addEventListener("click", () => {
-        sourceText.value = "";
-        setOutputText("");
-        updateCharCounter();
-        clearError();
-        sourceText.focus();
-      });
-
-      copyBtn.addEventListener("click", async () => {
-        if (!currentTranslation) return;
-
-        let copied = false;
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(currentTranslation);
-            copied = true;
-          }
-        } catch (_err) {
-          copied = false;
-        }
-
-        if (!copied) {
-          try {
-            const temp = document.createElement("textarea");
-            temp.value = currentTranslation;
-            temp.setAttribute("readonly", "");
-            temp.style.position = "fixed";
-            temp.style.left = "-9999px";
-            document.body.appendChild(temp);
-            temp.select();
-            copied = document.execCommand("copy");
-            document.body.removeChild(temp);
-          } catch (_err) {
-            copied = false;
-          }
-        }
-
-        if (!copied) {
-          showError("Could not copy automatically. Please select and copy the text.");
-          return;
-        }
-
-        copyBtn.classList.add("copied");
-        copyIcon.hidden = true;
-        checkIcon.hidden = false;
-        copyBtnLabel.textContent = "Copied!";
-        copyStatus.textContent = "Translation copied to clipboard.";
-
-        clearTimeout(copyTimer);
-        copyTimer = setTimeout(() => {
-          copyBtn.classList.remove("copied");
-          copyIcon.hidden = false;
-          checkIcon.hidden = true;
-          copyBtnLabel.textContent = "Copy Translation";
-          copyStatus.textContent = "";
-        }, 1800);
-      });
-
-      translateBtn.addEventListener("click", handleTranslate);
-
-      // Initialize state.
-      updateDirections();
-      updateCharCounter();
-    })();
-  </script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
